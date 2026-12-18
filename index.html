@@ -3,6 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://ff14-craft.com/ff14-craft-planner/">
+<script>
+/* 旧URL（GitHub Pages）から新URL（ff14-craft.com）への自動移動と、保存データの引き継ぎ */
+(function () {
+  var NEW_ORIGIN = "https://ff14-craft.com";
+  var KEYS = ["ecp.owned", "ecp.buyOnly", "ecp.craftMode", "ecp.settings"];  // 引き継ぐ保存データ（一時的なキャッシュは除く）
+  var MARK = "#migrate=";
+  var onOldSite = /\.github\.io$/.test(location.hostname);
+  if (onOldSite) {
+    var hash = "";
+    try {
+      var data = {}, found = false;
+      for (var i = 0; i < KEYS.length; i++) {
+        var v = localStorage.getItem(KEYS[i]);
+        if (v !== null) { data[KEYS[i]] = v; found = true; }
+      }
+      if (found) {
+        hash = MARK + btoa(unescape(encodeURIComponent(JSON.stringify(data))))
+          .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+    } catch (e) { /* 保存データが読めない環境では、データなしで移動する */ }
+    location.replace(NEW_ORIGIN + location.pathname + location.search + hash);
+    return;
+  }
+  if (location.hash.indexOf(MARK) !== 0) return;
+  try {
+    var s = location.hash.slice(MARK.length).replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var obj = JSON.parse(decodeURIComponent(escape(atob(s))));
+    for (var j = 0; j < KEYS.length; j++) {
+      var k = KEYS[j];
+      // 新しいURLにまだデータがない項目だけ取り込む（新しいURLで使い始めたデータは上書きしない）
+      if (typeof obj[k] !== "string" || localStorage.getItem(k) !== null) continue;
+      try { JSON.parse(obj[k]); localStorage.setItem(k, obj[k]); } catch (e) { /* 壊れたデータは無視 */ }
+    }
+  } catch (e) { /* 引き継ぎに失敗しても、通常どおり表示する */ }
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+})();
+</script>
 <title>エオルゼア装備クラフトプランナー</title>
 <meta name="description" content="FF14のジョブとレベルから製作装備一式と必要素材を計算する非公式ツール">
 <link rel="preconnect" href="https://fonts.googleapis.com">
