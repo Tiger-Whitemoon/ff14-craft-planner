@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="canonical" href="https://ff14-craft.com/ff14-craft-planner/">
+<link rel="canonical" href="https://ff14-craft.com/craft-planner/">
 <script>
 /* 旧URL（GitHub Pages）から新URL（ff14-craft.com）への自動移動と、保存データの引き継ぎ */
 (function () {
@@ -24,7 +24,8 @@
           .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
     } catch (e) { /* 保存データが読めない環境では、データなしで移動する */ }
-    location.replace(NEW_ORIGIN + location.pathname + location.search + hash);
+    // 旧URLのパス（/ff14-craft-…/）から先頭の「ff14-」を取り除いた新しいパスへ移動する
+    location.replace(NEW_ORIGIN + location.pathname.replace(/^\/ff14-/, "/") + location.search + hash);
     return;
   }
   if (location.hash.indexOf(MARK) !== 0) return;

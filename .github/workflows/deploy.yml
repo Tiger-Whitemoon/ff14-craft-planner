@@ -45,7 +45,10 @@ jobs:
 
       - name: Upload files
         run: |
+          # 送り先フォルダ名 = リポジトリ名から先頭の「ff14-」を除いたもの（例: ff14-craft-list → craft-list）
+          TARGET="${{ github.event.repository.name }}"
+          TARGET="${TARGET#ff14-}"
           rsync -rltvz --delete \
             --exclude='.git' --exclude='.github' \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
-            ./ "deploy@${DEPLOY_HOST_CLEAN}:/var/www/${{ github.event.repository.name }}/"
+            ./ "deploy@${DEPLOY_HOST_CLEAN}:/var/www/${TARGET}/"

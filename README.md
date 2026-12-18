@@ -2,7 +2,7 @@
 
 FINAL FANTASY XIV のジョブと現在のレベルを選ぶと、製作できる装備一式と、その製作に必要な素材の合計を表示する非公式Webツールです。手持ちの素材数を入力すると、不足している分だけを計算します。
 
-**公開ページ：** https://tiger-whitemoon.github.io/ff14-craft-planner/
+**公開ページ：** https://ff14-craft.com/craft-planner/
 
 ## 主な機能
 
